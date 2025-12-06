@@ -123,6 +123,28 @@ export default function PongCanvas() {
       )
     }
 
+    // Scripted AI Opponent (Player 2) - follows ball with slight delay/imperfection
+    const ballCenterY = state.ball.y + state.ball.size / 2
+    const paddleCenterY = state.player2.y + state.player2.height / 2
+    const diff = ballCenterY - paddleCenterY
+    
+    // Only move if difference is significant (adds imperfection)
+    if (Math.abs(diff) > 5) {
+      if (diff > 0) {
+        // Move down (ball is below paddle center)
+        state.player2.y = Math.min(
+          CANVAS_HEIGHT - state.player2.height,
+          state.player2.y + state.player2.speed * 0.85 // 85% speed for imperfection
+        )
+      } else {
+        // Move up (ball is above paddle center)
+        state.player2.y = Math.max(
+          0,
+          state.player2.y - state.player2.speed * 0.85
+        )
+      }
+    }
+
     // Update ball position
     state.ball.x += state.ball.velocityX
     state.ball.y += state.ball.velocityY
